@@ -1,4 +1,5 @@
 .footer {
+  text-align: center;
   padding: 32px 0;
   position: relative;
   background-image: url('../images/footer-background.png');
@@ -6,74 +7,88 @@
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
-}
 
-.footer::before {
-  width: 180px;
-  height: 120px;
-  left: 0;
-  background-image: url('../images/decor-bread-small.png');
-}
+  @media screen and (min-width: $bp-tablet) {
+    text-align: left;
+  }
 
-.footer::after {
-  width: 380px;
-  height: 190px;
-  right: 0;
-  background-image: url('../images/decor-bread-large.png');
-}
+  &::before,
+  &::after {
+    position: absolute;
+    bottom: 0;
+    background-repeat: no-repeat;
+    content: '';
+  }
 
-.footer-container {
-  gap: 20px;
-  display: flex;
-}
+  &::before {
+    width: 180px;
+    height: 120px;
+    left: 0;
+    background-image: url('../images/decor-bread-small.png');
+  }
 
-.footer-nav,
-.footer-address {
-  gap: 20px;
-  display: flex;
-  flex-basis: 50%;
-}
+  &::after {
+    width: 380px;
+    height: 190px;
+    right: 0;
+    background-image: url('../images/decor-bread-large.png');
+  }
 
-.footer-logo,
-.footer-menu {
-  flex-grow: 1;
-}
+  &__container {
+    flex-direction: column;
+    display: flex;
+    gap: 20px;
 
-.address-list,
-.address-info {
-  flex-grow: 1;
-}
+    @media screen and (min-width: $bp-tablet) {
+      flex-direction: row;
+    }
+  }
 
-.address-link {
-  color: var(--color-primary-light);
-  font-size: 16px;
-  font-weight: 300;
-  text-decoration: none;
-}
+  &__nav,
+  &__address {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 
-.address-link:hover {
-  color: var(--color-brand-normal);
-  font-size: 16px;
-  font-weight: 300;
-}
+    @media screen and (min-width: $bp-tablet) {
+      flex-direction: row;
+      flex-basis: 50%;
+    }
+  }
 
-.address-icon {
-  fill: var(--color-primary-light);
-}
+  &__logo,
+  &__menu {
+    flex-grow: 1;
+  }
 
-.address-icon:hover {
-  fill: var(--color-brand-normal);
-}
+  &__address-list,
+  &__address-info {
+    flex-grow: 1;
+  }
 
-.address-copyright {
-  font-style: 14px;
-  color: var(--color-secondary-dark);
-}
+  &__address-link {
+    color: var(--color-primary-light);
+    font-size: 16px;
+    font-weight: 300;
+    text-decoration: none;
+  }
 
-.footer::before,
-.footer::after {
-  position: absolute;
-  bottom: 0;
-  background-repeat: no-repeat;
-  content: '';
+  &__address-link:hover {
+    color: var(--color-brand-normal);
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  &__address-icon {
+    fill: var(--color-primary-light);
+  }
+
+  &__address-icon:hover {
+    fill: var(--color-brand-normal);
+  }
+
+  &__address-copyright {
+    font-style: 14px;
+    color: var(--color-secondary-dark);
+  }
 }
